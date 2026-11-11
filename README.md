@@ -57,6 +57,7 @@ npx skills add Agents365-ai/drawio-skill
 npx skills add claude-office-skills/skills --skill diagram-creator
 npx skills add jimliu/baoyu-skills --skill baoyu-infographic
 npx skills add cathrynlavery/diagram-design
+npx skills add agilek/wireframer-skill
 
 # Documents, PDFs, spreadsheets, and slides
 npx skills add anthropics/skills --skill docx pdf xlsx pptx
