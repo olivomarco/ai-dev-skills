@@ -30,11 +30,19 @@ State the point, then explain why it matters when the reader needs that context.
 Use **bold** to highlight key decisions or actions. Keep clear, natural wording;
 shorter or more formal wording is not inherently better.
 
+Describe a subject without taking on its register. Governance content describes
+controls and should not read like an audit: avoid accountability clauses such as
+"with an owner and a date" or "signed off", and gate words such as "go or no-go".
+Outcome and checklist sections invite them most.
+
 **Completion:** Read every changed sentence as if saying it to a colleague.
 Resolve unclear subjects and abstract phrasing; remove filler, repeated points,
 generic benefits, and detail that does not help an expert reader act. Preserve
 technical facts, Microsoft product names, dates, citations, and governance
-terminology exactly.
+terminology exactly. Governance terminology means the names of controls, products,
+and roles, not process jargon such as sign-off, evidence, or owner. When a change
+spans several files, search them for the **Avoid** list in `TONE-OF-VOICE.md` and
+for phrases repeated across files.
 
 ### Cross-session implementation links
 

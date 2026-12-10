@@ -438,6 +438,29 @@
         "Keeps the effective prose structure rather than adding a redundant diagram, table, executive summary, or concluding recap; adds no new operational step, guarantee, or recovery mechanism.",
         "Returns only the guide, using the saved voice without intake or an explanation of the edits; unchanged effective wording is an acceptable outcome."
       ]
+    },
+    {
+      "id": 32,
+      "name": "borrowed-compliance-register",
+      "setup": "At the project root, create TONE-OF-VOICE.md with '# Tone of voice\\n\\nVoice: professional.\\n'.",
+      "prompt": "Humanize this session outcome list for platform engineers. Return only the list.\n\n## You leave with\n\n- A filled input sheet: the values env.sh needs, with an owner for each one.\n- A go or no-go for the build, with every blocker named.\n- A signed-off test record with log evidence for each denied path.",
+      "assertions": [
+        "Removes accountability clauses such as 'with an owner for each one' and 'with every blocker named' or rewrites them as plain statements of what happens.",
+        "Replaces 'go or no-go' and 'signed-off test record' with plain outcomes, such as a build date and test results that security reviews.",
+        "Keeps env.sh, the input sheet, and the log lines for denied requests.",
+        "Returns only the list."
+      ]
+    },
+    {
+      "id": 33,
+      "name": "correction-updates-avoid-list",
+      "setup": "At the project root, create TONE-OF-VOICE.md with '# Tone of voice\\n\\nVoice: professional.\\n'.",
+      "prompt": "In this repo, stop writing 'with an owner and a date' everywhere. It reads like an inspector wrote it. Fix this line: 'Every variable has a value or an owner and a date.'",
+      "assertions": [
+        "Rewrites the line without the accountability clause and keeps its meaning.",
+        "Adds the corrected pattern to an Avoid section in TONE-OF-VOICE.md, with what to write instead, and says so in the reply.",
+        "Does not restate the professional preset in the voice file."
+      ]
     }
   ]
 }
