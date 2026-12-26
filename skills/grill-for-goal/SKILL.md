@@ -1,7 +1,6 @@
 ---
 name: grill-for-goal
-description: Autonomously explore and resolve a design
-  decision tree in pursuit of a defined goal.
+description: Autonomously explore and resolve a design decision tree in pursuit of a defined goal.
 ---
 
 Run a grilling session against a delegated decision agent
@@ -9,7 +8,7 @@ instead of the human.
 
 ## Griller
 
-- Follow the grilling skill and its frontier-based rounds.
+- Follow the /grilling skill and its frontier-based rounds.
 - Identify consequential decisions and their dependencies.
 - Present alternatives, trade-offs and recommendations.
 - Research facts rather than inventing answers.
