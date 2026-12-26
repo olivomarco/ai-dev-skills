@@ -98,8 +98,18 @@ list only `Excluded` rows under out of scope, each with its conflict.
 ## 7. Cut the tickets
 
 Follow the `to-tickets` skill, loading it the same way. The decision agent approves
-the breakdown in place of the user's quiz. Done when every `Core` and `Later wave`
-row maps to at least one ticket, with later-wave tickets blocked by the core.
+the breakdown in place of the user's quiz.
+
+Then check that every Core ticket is **ready**: an agent could build it in one session
+without making a product decision. Its inputs, outputs, rules and acceptance criteria
+are concrete enough to test; "scored with the rubric" is ready only once the rubric's
+factors and weights are written down. Put each unready ticket's open questions to the
+decision agent, write the answers into the spec and the ticket, and split any ticket
+too big for one session. A later-wave ticket lists its open questions under `Open
+questions`, to settle before its wave starts.
+
+Done when every `Core` and `Later wave` row maps to at least one ticket, later-wave
+tickets are blocked by the core, and every Core ticket is ready.
 
 ## 8. Report
 
@@ -112,3 +122,4 @@ Tell the user:
 - Each exclusion and its conflict.
 - How the audits ended (clean, fix check passed, or gaps left open), and anything
   waiting on the user's authority.
+- The Core tickets the readiness check changed or split, and the decisions it added.
