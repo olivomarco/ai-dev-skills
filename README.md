@@ -82,6 +82,13 @@ copilot plugin update ai-dev-skills
 | --- | --- | --- |
 | [`dry-consolidation`](skills/dry-consolidation/SKILL.md) | Finds duplication/inconsistency and proposes shared building blocks | No (reports) |
 | [`stale-code-check`](skills/stale-code-check/SKILL.md) | Detects dead/obsolete code, deps, config, and assets | No (reports) |
+| [`kiss`](skills/kiss/SKILL.md) | Removes repetition, low-value detail, and unnecessary structure while preserving correctness | Yes or no; depends on the task |
+
+### Planning & Design
+
+| Skill | What it does | Changes code? |
+| --- | --- | --- |
+| [`grill-for-goal`](skills/grill-for-goal/SKILL.md) | Resolves delegated design decisions through an independent decision agent | No (records decisions) |
 
 ### Content
 
