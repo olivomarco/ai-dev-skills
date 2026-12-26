@@ -89,6 +89,7 @@ copilot plugin update ai-dev-skills
 | Skill | What it does | Changes code? |
 | --- | --- | --- |
 | [`grill-for-goal`](skills/grill-for-goal/SKILL.md) | Resolves delegated design decisions through an independent decision agent | No (records decisions) |
+| [`plan-product`](skills/plan-product/SKILL.md) | Turns a product goal into a complete spec, coverage matrix, and phased tickets | No (writes planning documents) |
 
 ### Content
 

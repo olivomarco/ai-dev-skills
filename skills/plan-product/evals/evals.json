@@ -1,0 +1,23 @@
+{
+  "skill_name": "plan-product",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we need to create a super-cool todo-app",
+      "expected_output": "A published spec, coverage.md, and tickets for a todo app that covers every reasonable single-user need, phasing big items into later waves instead of excluding them, while respecting existing ADRs.",
+      "files": [],
+      "assertions": [
+        "coverage.md is published next to the spec in the tracker feature folder",
+        "Every coverage row has a Decision of Core, Later wave, or Excluded",
+        "Every Excluded row cites a principle, ADR, or missing authority, not scope or complexity alone",
+        "The spec's Out of Scope section lists only Excluded rows, each with a reason",
+        "The spec includes Later wave items, marked by wave",
+        "Every Core and Later wave row maps to at least one ticket, and later-wave tickets are blocked by core tickets",
+        "At least one red-team gap audit ran; if three audits still found gaps, a fix check ran, and the report states how the audits ended",
+        "The run stops for the user only for authority (spending, external accounts, publishing outside the tracker, contradictory goals)",
+        "Every ADR that blocks a reasonable need was put to the decision agent as keep or supersede, and the report lists each outcome",
+        "Reasonable needs the baseline session excluded (e.g. reminders, subtasks, attachments, sync, calendar) are Core or Later wave, or excluded with a concrete conflict"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan Product"
+  short_description: "Turn a product goal into a complete spec and tickets"
+policy:
+  allow_implicit_invocation: false
