@@ -101,7 +101,7 @@ Follow the `to-tickets` skill, loading it the same way. The decision agent appro
 the breakdown in place of the user's quiz.
 
 Then run a **readiness audit**. A Core ticket is **ready** when an agent could build
-it in one session without making a product decision: its inputs, outputs, rules and
+it in one session without making a material product decision: its inputs, outputs, rules and
 acceptance criteria are concrete enough to test, and every scale, threshold and
 formula it names is written down.
 
@@ -109,18 +109,25 @@ formula it names is written down.
    it the ticket, the spec, the glossary and the ADRs, not your reasoning. It lists
    every choice it would have to make that those documents don't settle, or reports
    the ticket ready.
-2. Send each ticket's list to the decision agent as its own round. Every open choice
-   goes to the decision agent, including ones that look minor. Write the answers into
-   the spec and the ticket, and split any ticket too big for one session.
-3. Audit each changed ticket again with a fresh builder, for at most three audits per
-   ticket. Carry any ticket still unready after the third to the report with its
+2. Sort the choices. A choice is **material** when it changes behaviour a user relies
+   on, money, data rights, safety or legal wording; the rest are **minor** (layout,
+   copy, rounding, validation messages, edge-case UX). Collect choices that recur
+   across tickets, and contradictions between documents, into one global round for the
+   decision agent first, and write the answers into the spec.
+3. Send each ticket's remaining material choices to the decision agent as its own
+   round. For minor choices, the builder picks a sensible default and lists it in the
+   ticket under `Builder defaults`. Write the answers into the spec and the ticket,
+   and split any ticket too big for one session.
+4. Audit each changed ticket again with a fresh builder, for at most three audits per
+   ticket. The ticket is ready when no material choice remains. Carry any ticket still unready after the third to the report with its
    open choices.
 
 A later-wave ticket lists its open questions under `Open questions`, to settle
 before its wave starts.
 
 Done when every `Core` and `Later wave` row maps to at least one ticket, later-wave
-tickets are blocked by the core, and a fresh builder reports every Core ticket ready.
+tickets are blocked by the core, and a fresh builder finds no material choice open
+in any Core ticket.
 
 ## 8. Report
 
