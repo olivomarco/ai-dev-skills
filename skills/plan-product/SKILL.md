@@ -98,10 +98,11 @@ its `SKILL.md` wherever skills are installed and read it. Put its testing-seam c
 to the decision agent instead of the user. Mark each `Later wave` item with its wave;
 list only `Excluded` rows under out of scope, each with its conflict.
 
-Write the spec as one file per area plus a short index. Rules are exact for the
-first milestone; later milestones get an outline and `Open questions`, filled in
-when they start. Two shared sections hold what every ticket would otherwise ask or
-restate:
+Write the spec as one file per area plus a short index. Split Core into
+**milestones**, the first being the smallest set a user can use end to end. Rules are
+exact for the first milestone; later milestones get an outline and `Open questions`,
+filled in when they start. Two shared sections hold what every ticket would otherwise
+ask or restate:
 
 - **Constants**: every limit, duration, threshold and price, defined once. Tickets
   cite a constant by name; a script flags a ticket that repeats a constant's value.
