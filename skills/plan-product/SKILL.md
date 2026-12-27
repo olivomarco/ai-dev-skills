@@ -27,6 +27,9 @@ commitments, publish outside the configured tracker, or pick between goals that
 contradict each other. Everything else gets decided, recorded as an assumption, and
 reported at the end so the user can overturn it.
 
+Agents cost money. More than one builder per ticket in an audit, or more than two
+audits, needs the user's go-ahead.
+
 ## 1. Read the setup
 
 Read `docs/agents/` for the issue tracker, triage labels and domain docs. If the
@@ -100,15 +103,21 @@ list only `Excluded` rows under out of scope, each with its conflict.
 Follow the `to-tickets` skill, loading it the same way. The decision agent approves
 the breakdown in place of the user's quiz.
 
-Then run a **readiness audit**. A Core ticket is **ready** when an agent could build
-it in one session without making a material product decision: its inputs, outputs, rules and
-acceptance criteria are concrete enough to test, and every scale, threshold and
-formula it names is written down.
+Before the audit, add a **Conventions** section to the spec: the defaults every
+builder would otherwise ask about (sort order, paging, rounding, time and duration
+display, empty states, error copy, who sees what). The decision agent settles it
+once, following the leading products; tickets follow it.
 
-**Scope.** If the plan puts a validation gate before most of the building (a kill
-gate, a paid pilot), audit only the Core tickets needed to reach that gate. The other
-Core tickets list their open questions under `Open questions`, to settle once the
-gate passes.
+Then run a **readiness audit**. A **blocker** is a choice that is costly to reverse
+after release, that touches money, data rights, safety or legal wording, or that two
+tickets must agree on. Every other choice is an **assumption**: the builder takes the
+default and logs it. A Core ticket is **ready** when an agent could build it in one
+session without a blocker: its inputs, outputs, rules and acceptance criteria are
+concrete enough to test.
+
+**Scope.** Audit the tickets needed to reach the first milestone, or the validation
+gate if the plan has one (a kill gate, a paid pilot). The other Core tickets list
+their open questions under `Open questions`; audit each milestone when it starts.
 
 **One home per rule.** Every rule lives in exactly one place: rules that touch more
 than one ticket in the spec, the rest in their ticket. Tickets link to spec rules
@@ -117,31 +126,35 @@ copy and validation; they never restate or change a rule.
 
 1. Dispatch one fresh subagent per audited ticket, in parallel, as a **builder**.
    Give it the ticket, the spec, the glossary and the ADRs, not your reasoning. It
-   lists every choice it would have to make that those documents don't settle, and
-   every **contradiction** between them (including links to tickets that no longer
-   exist), or reports the ticket ready. Use the same builder prompt in every audit.
-2. Sort the choices. A choice is **material** when it changes behaviour a user relies
-   on, money, data rights, safety or legal wording; the rest are **minor** (layout,
-   copy, rounding, validation messages, edge-case UX). For minor choices, the builder
-   picks a sensible default and lists it in the ticket under `Builder defaults`.
-   Group material choices and contradictions by **topic** (the domain concept they
-   touch, such as a role, billing or data rights), never by ticket.
-3. Send each topic to the decision agent as its own round. After each round, one
-   writer, never several in parallel, writes the answers into each rule's home. It
-   then searches every plan file (spec, tickets, glossary, coverage matrix, ADRs) for
-   the old wording and for references to the changed rule. It's done when no file
-   restates or contradicts the new rule. Split any ticket too big for one session,
-   and update every reference to it.
-4. Audit the changed tickets again with fresh builders, for at most three audits per
-   ticket. A ticket is ready when it has no material choice and no contradiction.
-   Carry any ticket still unready after the third to the report with what's open.
+   reports at most 3 blockers, ranked by what a wrong guess costs; its assumptions,
+   each a default with a one-line reason; every **contradiction** between the
+   documents (including links to tickets that no longer exist); and whether the
+   ticket is too big. A ticket with no blocker, contradiction or size problem is
+   **ready**; assumptions don't count against it. Use the same builder prompt in
+   every audit.
+2. Sort. Assumptions go into the ticket under `Builder defaults` as written, with no
+   round; one that restates or changes a rule becomes a blocker. Group blockers and
+   contradictions by **topic** (the domain concept they touch, such as a role,
+   billing or data rights), never by ticket.
+3. **Accept by default.** Apply each topic's suggested answer and record it as an
+   assumption. Put to the decision agent, as its own round, only the topics that
+   touch money, legal wording, data rights or safety. One writer at a time, never
+   several in parallel, writes the answers into each rule's home. It then searches
+   every plan file (spec, tickets, glossary, coverage matrix, ADRs) for the old
+   wording and for references to the changed rule. It's done when no file restates
+   or contradicts the new rule. Split any ticket too big for one session, and update
+   every reference to it. After each writer, run a mechanical check (links, blocker
+   edges, cycles, coverage) instead of asking builders to find them.
+4. **Plateau.** Audit again only the tickets that had blockers. Stop when blockers
+   per ticket have not fallen by at least 40% since the previous audit, or after the
+   second audit. Carry every open blocker to the report under `Open questions`.
 
 A later-wave ticket lists its open questions under `Open questions`, to settle
 before its wave starts.
 
-Done when every `Core` and `Later wave` row maps to at least one ticket, later-wave
-tickets are blocked by the core, and a fresh builder finds no material choice or
-contradiction in any audited Core ticket.
+Done when every `Core` and `Later wave` row maps to at least one ticket,
+later-wave tickets are blocked by the core, and each audited Core ticket has no
+blocker, or sits in the report with its open blockers.
 
 ## 8. Report
 
@@ -152,8 +165,9 @@ Tell the user:
 - The assumptions worth overturning, most consequential first.
 - Each ADR reviewed in step 4: kept or superseded, and the needs that rode on it.
 - Each exclusion and its conflict.
-- How the audits ended (clean, fix check passed, or gaps left open), and anything
+- How the gap audits ended (clean, fix check passed, or gaps left open), and anything
   waiting on the user's authority.
-- The Core tickets the readiness audit changed or split, the decisions it added, any
-  ticket still unready after three audits, and the Core tickets left behind the
+- The readiness audits: blockers per ticket in each audit, the Core tickets changed
+  or split, the decisions added, the defaults applied without a round, every ticket
+  with open blockers, and the Core tickets left behind the first milestone or
   validation gate.
