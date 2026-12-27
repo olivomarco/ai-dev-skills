@@ -27,8 +27,8 @@ commitments, publish outside the configured tracker, or pick between goals that
 contradict each other. Everything else gets decided, recorded as an assumption, and
 reported at the end so the user can overturn it.
 
-Agents cost money. More than one builder per ticket in an audit, or more than two
-audits, needs the user's go-ahead.
+Agents cost money. An audit that uses more agents than there are tickets, or more
+than two audits, needs the user's go-ahead.
 
 ## 1. Read the setup
 
@@ -108,52 +108,63 @@ builder would otherwise ask about (sort order, paging, rounding, time and durati
 display, empty states, error copy, who sees what). The decision agent settles it
 once, following the leading products; tickets follow it.
 
-Then run a **readiness audit**. A **blocker** is a choice that is costly to reverse
-after release, that touches money, data rights, safety or legal wording, or that two
-tickets must agree on. Every other choice is an **assumption**: the builder takes the
-default and logs it. A Core ticket is **ready** when an agent could build it in one
-session without a blocker: its inputs, outputs, rules and acceptance criteria are
-concrete enough to test.
+Label every ticket with a **tier**, set by its riskiest rule. **Tier 1** is money,
+data rights, sync and data integrity, security, safety or legal wording; its rules
+are written exactly. **Tier 2** is feature behaviour. **Tier 3** is layout and copy,
+covered by Conventions.
 
-**Scope.** Audit the tickets needed to reach the first milestone, or the validation
-gate if the plan has one (a kill gate, a paid pilot). The other Core tickets list
-their open questions under `Open questions`; audit each milestone when it starts.
+Then run a **readiness audit** on probes. A fresh reader asked for open questions
+always finds about ten, whatever the document says, so the count never reaches
+zero. A **probe** is one concrete scenario ("a Viewer is removed while offline:
+what does their device show after sync?"). Probes come from a fixed **checklist**:
+limits and validation, permissions and roles, empty, error and offline states, undo
+and history, sync and conflicts, entitlement and plan limits, export and deletion,
+accessibility and translation. A **blocker** is a probe whose answers disagree. A
+Core ticket is **ready** when it has no blocker and no contradiction.
+
+**Scope.** Probe the Tier 1 tickets needed to reach the first milestone, or the
+validation gate if the plan has one (a kill gate, a paid pilot). The other tickets
+list their open questions under `Open questions`; audit each milestone when it
+starts.
 
 **One home per rule.** Every rule lives in exactly one place: rules that touch more
 than one ticket in the spec, the rest in their ticket. Tickets link to spec rules
 instead of restating them. `Builder defaults` cover only the ticket's own layout,
 copy and validation; they never restate or change a rule.
 
-1. Dispatch one fresh subagent per audited ticket, in parallel, as a **builder**.
-   Give it the ticket, the spec, the glossary and the ADRs, not your reasoning. It
-   reports at most 3 blockers, ranked by what a wrong guess costs; its assumptions,
-   each a default with a one-line reason; every **contradiction** between the
-   documents (including links to tickets that no longer exist); and whether the
-   ticket is too big. A ticket with no blocker, contradiction or size problem is
-   **ready**; assumptions don't count against it. Use the same builder prompt in
+1. A fresh **prober** reads the ticket, the spec, the glossary and the ADRs, not
+   your reasoning. It writes at most 10 probes, one per applicable checklist item,
+   plus every **contradiction** it trips on (including links to tickets that no
+   longer exist) and whether the ticket is too big. Use the same prober prompt in
    every audit.
-2. Sort. Assumptions go into the ticket under `Builder defaults` as written, with no
-   round; one that restates or changes a rule becomes a blocker. Group blockers and
-   contradictions by **topic** (the domain concept they touch, such as a role,
-   billing or data rights), never by ticket.
-3. **Accept by default.** Apply each topic's suggested answer and record it as an
-   assumption. Put to the decision agent, as its own round, only the topics that
-   touch money, legal wording, data rights or safety. One writer at a time, never
-   several in parallel, writes the answers into each rule's home. It then searches
-   every plan file (spec, tickets, glossary, coverage matrix, ADRs) for the old
-   wording and for references to the changed rule. It's done when no file restates
-   or contradicts the new rule. Split any ticket too big for one session, and update
-   every reference to it. After each writer, run a mechanical check (links, blocker
-   edges, cycles, coverage) instead of asking builders to find them.
-4. **Plateau.** Audit again only the tickets that had blockers. Stop when blockers
-   per ticket have not fallen by at least 40% since the previous audit, or after the
-   second audit. Carry every open blocker to the report under `Open questions`.
+2. Three fresh **builders**, in parallel, each answer every probe from the same
+   documents, marking each answer stated or assumed. They see neither the prober's
+   reasoning nor each other's answers. A probe is a **blocker** when the answers
+   disagree. Assumed answers that agree go into the ticket under `Builder defaults`
+   as written, with no round; one that restates or changes a rule becomes a blocker.
+3. Group blockers and contradictions by **topic** (the domain concept they touch,
+   such as a role, billing or data rights), never by ticket. **Accept by default**:
+   apply each topic's suggested answer and record it as an assumption. Put to the
+   decision agent, as its own round, only the topics that touch money, legal
+   wording, data rights or safety.
+4. One writer at a time, never several in parallel, writes the answers into each
+   rule's home. It records the decided rule and nothing extra: each extra rule is
+   the next seam. It then searches every plan file (spec, tickets, glossary,
+   coverage matrix, ADRs) for the old wording and for references to the changed
+   rule. It's done when no file restates or contradicts the new rule. Split any
+   ticket too big for one session, and update every reference to it. After each
+   writer, run a mechanical check (links, blocker edges, cycles, coverage) and note
+   the spec's size; steady growth means rules are piling up.
+5. **Plateau.** Probe again only the tickets that had blockers. Stop when blockers
+   per probed ticket have not fallen by at least 40% since the previous audit, or
+   after the second audit. Carry every open blocker to the report under `Open
+   questions`.
 
 A later-wave ticket lists its open questions under `Open questions`, to settle
 before its wave starts.
 
 Done when every `Core` and `Later wave` row maps to at least one ticket,
-later-wave tickets are blocked by the core, and each audited Core ticket has no
+later-wave tickets are blocked by the core, and each probed Core ticket has no
 blocker, or sits in the report with its open blockers.
 
 ## 8. Report
@@ -167,7 +178,7 @@ Tell the user:
 - Each exclusion and its conflict.
 - How the gap audits ended (clean, fix check passed, or gaps left open), and anything
   waiting on the user's authority.
-- The readiness audits: blockers per ticket in each audit, the Core tickets changed
-  or split, the decisions added, the defaults applied without a round, every ticket
-  with open blockers, and the Core tickets left behind the first milestone or
-  validation gate.
+- The readiness audits: the tier of each ticket, blockers per probed ticket in each
+  audit, the Core tickets changed or split, the decisions added, the defaults applied
+  without a round, every ticket with open blockers, and the Core tickets left behind
+  the first milestone or validation gate.
