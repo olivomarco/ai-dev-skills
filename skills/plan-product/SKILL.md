@@ -105,29 +105,43 @@ it in one session without making a material product decision: its inputs, output
 acceptance criteria are concrete enough to test, and every scale, threshold and
 formula it names is written down.
 
-1. Dispatch one fresh subagent per Core ticket, in parallel, as a **builder**. Give
-   it the ticket, the spec, the glossary and the ADRs, not your reasoning. It lists
-   every choice it would have to make that those documents don't settle, or reports
-   the ticket ready.
+**Scope.** If the plan puts a validation gate before most of the building (a kill
+gate, a paid pilot), audit only the Core tickets needed to reach that gate. The other
+Core tickets list their open questions under `Open questions`, to settle once the
+gate passes.
+
+**One home per rule.** Every rule lives in exactly one place: rules that touch more
+than one ticket in the spec, the rest in their ticket. Tickets link to spec rules
+instead of restating them. `Builder defaults` cover only the ticket's own layout,
+copy and validation; they never restate or change a rule.
+
+1. Dispatch one fresh subagent per audited ticket, in parallel, as a **builder**.
+   Give it the ticket, the spec, the glossary and the ADRs, not your reasoning. It
+   lists every choice it would have to make that those documents don't settle, and
+   every **contradiction** between them (including links to tickets that no longer
+   exist), or reports the ticket ready. Use the same builder prompt in every audit.
 2. Sort the choices. A choice is **material** when it changes behaviour a user relies
    on, money, data rights, safety or legal wording; the rest are **minor** (layout,
-   copy, rounding, validation messages, edge-case UX). Collect choices that recur
-   across tickets, and contradictions between documents, into one global round for the
-   decision agent first, and write the answers into the spec.
-3. Send each ticket's remaining material choices to the decision agent as its own
-   round. For minor choices, the builder picks a sensible default and lists it in the
-   ticket under `Builder defaults`. Write the answers into the spec and the ticket,
-   and split any ticket too big for one session.
-4. Audit each changed ticket again with a fresh builder, for at most three audits per
-   ticket. The ticket is ready when no material choice remains. Carry any ticket still unready after the third to the report with its
-   open choices.
+   copy, rounding, validation messages, edge-case UX). For minor choices, the builder
+   picks a sensible default and lists it in the ticket under `Builder defaults`.
+   Group material choices and contradictions by **topic** (the domain concept they
+   touch, such as a role, billing or data rights), never by ticket.
+3. Send each topic to the decision agent as its own round. After each round, one
+   writer, never several in parallel, writes the answers into each rule's home. It
+   then searches every plan file (spec, tickets, glossary, coverage matrix, ADRs) for
+   the old wording and for references to the changed rule. It's done when no file
+   restates or contradicts the new rule. Split any ticket too big for one session,
+   and update every reference to it.
+4. Audit the changed tickets again with fresh builders, for at most three audits per
+   ticket. A ticket is ready when it has no material choice and no contradiction.
+   Carry any ticket still unready after the third to the report with what's open.
 
 A later-wave ticket lists its open questions under `Open questions`, to settle
 before its wave starts.
 
 Done when every `Core` and `Later wave` row maps to at least one ticket, later-wave
-tickets are blocked by the core, and a fresh builder finds no material choice open
-in any Core ticket.
+tickets are blocked by the core, and a fresh builder finds no material choice or
+contradiction in any audited Core ticket.
 
 ## 8. Report
 
@@ -140,5 +154,6 @@ Tell the user:
 - Each exclusion and its conflict.
 - How the audits ended (clean, fix check passed, or gaps left open), and anything
   waiting on the user's authority.
-- The Core tickets the readiness audit changed or split, the decisions it added, and
-  any ticket still unready after three audits.
+- The Core tickets the readiness audit changed or split, the decisions it added, any
+  ticket still unready after three audits, and the Core tickets left behind the
+  validation gate.
