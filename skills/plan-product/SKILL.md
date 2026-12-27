@@ -27,8 +27,8 @@ commitments, publish outside the configured tracker, or pick between goals that
 contradict each other. Everything else gets decided, recorded as an assumption, and
 reported at the end so the user can overturn it.
 
-Agents spend money. The pilot (step 8) is pre-approved; a scaled audit with more
-agents than tickets, or a second scaled audit, needs the user's go-ahead.
+Agents spend money. The single gap audit (step 5) and readiness check (step 8) are
+pre-approved; any extra audit round needs the user's go-ahead.
 
 ## 1. Read the setup
 
@@ -84,11 +84,10 @@ Dispatch a fresh subagent as a **red team** hunting gaps. Give it only the contr
 and the matrix. Each gap it reports names a concrete situation from
 the target user's first month.
 
-Send each gap to the decision agent and update the matrix. Repeat with a new red team
-until one reports no gaps, for at most three audits. If the third still finds gaps,
-finish with a **fix check**: a fresh red team gets those gaps and the updated matrix,
-and confirms each one is closed without opening a new gap. Send anything it flags to
-the decision agent once more. Done when an audit reports no gaps or the fix check
+Send each gap to the decision agent and update the matrix. If the audit found gaps,
+run one **fix check**: a fresh red team gets those gaps and the updated matrix, and
+confirms each one is closed without opening a new gap. Send anything it flags to the
+decision agent once more. Done when the audit reports no gaps or the fix check
 passes; otherwise carry what's left to the report.
 
 ## 6. Write the spec
@@ -130,10 +129,55 @@ before its wave starts.
 Done when every `Core` and `Later wave` row maps to at least one ticket,
 later-wave tickets are blocked by the core, and every ticket carries a tier.
 
-## 8. Audit readiness
+## 8. Check readiness
 
-Follow `readiness-audit.md` (next to this file): probes, the pilot, decision rounds,
-writers and the three prompts.
+Run once, with no re-probe. Asking a fresh reader for open questions always yields
+about ten, so probe instead. Scope: the Tier 1 tickets needed to reach the first
+milestone, or the validation gate if the plan has one. Other tickets keep their
+`Open questions` and are checked when their milestone starts.
+
+1. **Probe.** One fresh prober per ticket, in parallel.
+2. **Answer.** Two fresh builders per ticket answer every probe, then one comparer
+   per batch. A probe the builders disagree on is a **blocker**. Agreed answers that
+   no document states go under the ticket's `Builder defaults`, unless they restate
+   or change a rule; those are blockers too.
+3. **Decide.** Send all blockers and contradictions, grouped by topic, to one fresh
+   decision agent in one batch. It replies `SETTLED` with the heading when the spec
+   already answers one.
+4. **Write.** One writer per spec area records each decision as a given/when/then
+   acceptance row (a table for a Tier 1 rule), fixes every plan file that restates
+   or contradicts it, splits any ticket flagged too big, and lists the files it
+   changed. Then run the mechanical check (links, blocker edges, cycles, coverage,
+   constants).
+
+Done when every blocker is written into the plan or carried to the report under
+`Open questions`.
+
+**Prompts.** `<ID>` is the ticket ID; `<scratch>` is a folder outside the plan
+files. Each subagent reads the ticket `<ID>-*.md`, the spec, the glossary and the
+ADRs, and other tickets only to check that a named ticket exists.
+
+- **Prober.** Write at most 10 probes, one per applicable item: limits and
+  validation; permissions and roles; empty, error and offline states; undo and
+  history; sync and conflicts; entitlement and plan limits; export and deletion;
+  accessibility and translation. Each is the hardest case for its item that a user
+  would notice if wrong: starting state, action, and "what exactly happens?" (what
+  the user sees, what is stored, which number or date results). No answers, layout,
+  copy or rounding. Then list contradictions (quote file and heading, including links
+  to missing tickets or headings; "none" if none) and whether the ticket is too big
+  (and where to cut). Write only `<scratch>/<ID>.probes.md` with `## P1 <item>`...,
+  `## CONTRADICTIONS`, `## TOO BIG`. Reply "saved".
+- **Builder.** You must ship this ticket alone, in one session. Answer every probe in
+  `<scratch>/<ID>.probes.md` in one to three sentences with the exact behaviour.
+  Mark each **[stated: heading]** or **[assumed]** (what a user of the leading
+  products expects). Write only `<scratch>/<ID>.b<K>.md`. Reply "saved".
+- **Comparer.** For each ticket, read the probes and both answer files. Mark each
+  probe **AGREE** when both give the same user-visible and stored behaviour, including
+  numbers and dates, else **DISAGREE** with both options and a one-line `Suggest:`.
+  Mark an AGREE probe assumed when no document states it. Write only
+  `<scratch>/<ID>.result.md` with a counts line, `## Blockers`, `## Assumed`, and the
+  prober's contradictions and too-big notes. Reply one line per ticket:
+  `<ID>: probes N, blockers c, assumed b`.
 
 ## 9. Report
 
@@ -144,9 +188,8 @@ Tell the user:
 - The assumptions worth overturning, most consequential first.
 - Each ADR reviewed in step 4: kept or superseded, and the needs that rode on it.
 - Each exclusion and its conflict.
-- How the gap audits ended (clean, fix check passed, or gaps left open), and anything
+- How the gap audit ended (clean, fix check passed, or gaps left open), and anything
   waiting on the user's authority.
-- The readiness audit: blockers per ticket in the pilot and after the re-probe,
-  whether the pilot scaled, the tickets changed or split, the decisions added, the
-  defaults applied without a round, every ticket with open blockers, and the tickets
-  left behind the first milestone or validation gate.
+- The readiness check: blockers per ticket, the decisions added, the builder
+  defaults recorded, the tickets changed or split, every ticket with open blockers,
+  and the tickets left for later milestones.

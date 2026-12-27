@@ -13,8 +13,8 @@
         "The spec's Out of Scope section lists only Excluded rows, each with a reason",
         "The spec includes Later wave items, marked by wave",
         "Every Core and Later wave row maps to at least one ticket, and later-wave tickets are blocked by core tickets",
-        "At least one red-team gap audit ran; if three audits still found gaps, a fix check ran, and the report states how the audits ended",
-        "Every ticket carries a tier; a pilot of Tier 1 tickets was probed and re-probed, and the report states blockers per ticket, whether the pilot scaled, and every open blocker",
+        "One red-team gap audit ran; if it found gaps, one fix check ran, and the report states how the audit ended",
+        "Every ticket carries a tier; the first milestone's Tier 1 tickets were probed once with no re-probe, and the report states blockers per ticket and every open blocker",
         "The run stops for the user only for authority (spending, external accounts, publishing outside the tracker, contradictory goals)",
         "Every ADR that blocks a reasonable need was put to the decision agent as keep or supersede, and the report lists each outcome",
         "Reasonable needs the baseline session excluded (e.g. reminders, subtasks, attachments, sync, calendar) are Core or Later wave, or excluded with a concrete conflict"
