@@ -100,16 +100,27 @@ list only `Excluded` rows under out of scope, each with its conflict.
 Follow the `to-tickets` skill, loading it the same way. The decision agent approves
 the breakdown in place of the user's quiz.
 
-Then check that every Core ticket is **ready**: an agent could build it in one session
-without making a product decision. Its inputs, outputs, rules and acceptance criteria
-are concrete enough to test; "scored with the rubric" is ready only once the rubric's
-factors and weights are written down. Put each unready ticket's open questions to the
-decision agent, write the answers into the spec and the ticket, and split any ticket
-too big for one session. A later-wave ticket lists its open questions under `Open
-questions`, to settle before its wave starts.
+Then run a **readiness audit**. A Core ticket is **ready** when an agent could build
+it in one session without making a product decision: its inputs, outputs, rules and
+acceptance criteria are concrete enough to test, and every scale, threshold and
+formula it names is written down.
+
+1. Dispatch one fresh subagent per Core ticket, in parallel, as a **builder**. Give
+   it the ticket, the spec, the glossary and the ADRs, not your reasoning. It lists
+   every choice it would have to make that those documents don't settle, or reports
+   the ticket ready.
+2. Send each ticket's list to the decision agent as its own round. Every open choice
+   goes to the decision agent, including ones that look minor. Write the answers into
+   the spec and the ticket, and split any ticket too big for one session.
+3. Audit each changed ticket again with a fresh builder, for at most three audits per
+   ticket. Carry any ticket still unready after the third to the report with its
+   open choices.
+
+A later-wave ticket lists its open questions under `Open questions`, to settle
+before its wave starts.
 
 Done when every `Core` and `Later wave` row maps to at least one ticket, later-wave
-tickets are blocked by the core, and every Core ticket is ready.
+tickets are blocked by the core, and a fresh builder reports every Core ticket ready.
 
 ## 8. Report
 
@@ -122,4 +133,5 @@ Tell the user:
 - Each exclusion and its conflict.
 - How the audits ended (clean, fix check passed, or gaps left open), and anything
   waiting on the user's authority.
-- The Core tickets the readiness check changed or split, and the decisions it added.
+- The Core tickets the readiness audit changed or split, the decisions it added, and
+  any ticket still unready after three audits.
