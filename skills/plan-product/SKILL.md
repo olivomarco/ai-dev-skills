@@ -1,11 +1,11 @@
 ---
 name: plan-product
-description: Turn a one-line product goal into a complete, decided plan with a published spec and tickets, autonomously.
+description: Turn a one-line product goal into a complete, decided plan with published specs and tickets, autonomously.
 disable-model-invocation: true
 ---
 
 Take the user's goal (e.g. "we need to create a super-cool todo-app") from one line
-to a published spec and tickets. Run autonomously: the user hands over the decisions
+to published specs and tickets. Run autonomously: the user hands over the decisions
 along with the goal.
 
 **Completeness** is the bar. A **gap** is a need the target user would reasonably
@@ -52,8 +52,9 @@ Turn the goal into a short, checkable contract:
 
 Label every inferred item as an assumption.
 
-Then build the **coverage matrix**: `coverage.md` next to the spec on a local
-tracker, a spec section on a hosted one. One row per need:
+Then build the **coverage matrix** below the contract. Both live in `coverage.md`
+next to the specs on a local tracker, in a section of the first spec on a hosted one.
+One row per need:
 
 | Area | User need | Decision | Reason | Omission risk |
 | ---- | --------- | -------- | ------ | ------------- |
@@ -68,35 +69,48 @@ not fewer features. Put each blocking ADR to the decision agent: keep it (its ne
 become `Excluded`, citing it) or supersede it with a new ADR. Keep this decision
 agent for the rest of the run. Done when every row's decision is settled.
 
-## 4. Write the spec and sub-specs
+## 4. Write the specs
 
-Follow the `to-spec` skill (user-invoked: find its `SKILL.md` and read it). Put its
-testing-seam check to the decision agent.
+Follow the `to-spec` skill (user-invoked: find its `SKILL.md` and read it) once per
+spec. Put its testing-seam check to the decision agent.
 
-Write a short index plus one **sub-spec** per area that needs its own rules. Order
-delivery into milestones and waves, the first milestone being the smallest set a user
-can use end to end. Phasing sets order only: every milestone and wave gets exact
-rules. Leave a question open only when it needs the user's authority, and name that
-authority. List only `Excluded` rows under out of scope, each with its conflict.
+The decision agent decides how many **specs** the plan needs, from one up: one spec
+per part a builder could implement, test and ship on its own; a single spec when the
+parts share too many rules to separate. Each spec links to the contract, names the
+situations and quality bars it serves, and stands alone with its own rules, testing
+decisions and out-of-scope list. Done when every matrix row belongs to exactly one
+spec.
 
-Add one shared sub-spec for what every ticket would otherwise restate:
-**Constants** (limits, durations, thresholds, prices) and **Conventions** (sort
-order, dates and times, empty states, errors, who sees what), settled by the decision
-agent following the leading products.
+Order delivery into milestones and waves, the first milestone being the smallest set
+a user can use end to end. Tag each rule with its milestone and wave; ticket blockers
+carry the order across specs. Phasing sets order only: every milestone and wave gets
+exact rules. Leave a question open only when it needs the user's authority, and name
+that authority. List only `Excluded` rows under out of scope, each with its conflict.
+
+Write once what every ticket would otherwise restate: **Constants** (limits,
+durations, thresholds, prices) and **Conventions** (sort order, dates and times,
+empty states, errors, who sees what), settled by the decision agent following the
+leading products. Beside them goes the **release gate**: per milestone, the checks
+that prove the quality bars hold across every spec in it (accessibility, performance,
+upgrades). All of this goes in the spec itself when there is one, in a shared
+`conventions.md` every spec links to when there are several.
 
 ## 5. Cut the tickets
 
-Follow the `to-tickets` skill, loading it the same way; the decision agent approves
-the breakdown. Cut tickets per sub-spec. Each ticket links to the spec rules it
-builds and states its own acceptance outcomes. Mark a ticket **sensitive** when it
-touches money, data rights, safety or security.
+Follow the `to-tickets` skill, loading it the same way, in one pass over all the
+specs and the release gate, so tickets share one numbering and blockers can cross
+specs. The decision agent approves the breakdown. Cut each ticket from one spec, plus
+each milestone's gate tickets from the release gate, blocked by that milestone's
+other tickets. Each ticket links to the spec rules it builds and states its own
+acceptance outcomes. Mark a ticket **sensitive** when it touches money, data rights,
+safety or security.
 
 Done when every `Core` and `Later wave` row maps to a ticket and later-wave tickets
-are blocked by the core.
+are blocked by the core's gate tickets.
 
 ## 6. Review once
 
-Dispatch one fresh **reviewer** with the contract, matrix, spec and tickets. It
+Dispatch one fresh **reviewer** with the contract, matrix, specs and tickets. It
 reports, in one file in a scratch folder outside the plan:
 
 - **Gaps**: needs from the target user's first month that the plan misses.
@@ -106,9 +120,9 @@ reports, in one file in a scratch folder outside the plan:
 - **Contradictions**: conflicting statements, quoting file and heading.
 
 Send all findings to the decision agent in one batch. One writer applies the
-decisions to the spec, matrix and tickets, and splits oversized tickets. Then run a
+decisions to the specs, matrix and tickets, and splits oversized tickets. Then run a
 mechanical check: links and anchors, blocker targets, no cycles, every matrix row
-mapped. Delete the scratch folder.
+mapped to one spec and its tickets. Delete the scratch folder.
 
 Done when every finding is written into the plan or carried to the report.
 
@@ -116,8 +130,8 @@ Done when every finding is written into the plan or carried to the report.
 
 Tell the user:
 
-- Every file written: spec, sub-specs, coverage matrix, tickets, glossary or ADR
-  changes.
+- Every file written: specs (and why that many), coverage matrix, tickets, glossary
+  or ADR changes.
 - The assumptions worth overturning, most consequential first.
 - Each blocking ADR: kept or superseded, and the needs that rode on it.
 - Each exclusion and its conflict.
